@@ -15,7 +15,7 @@ function Para(para_elem)
    local files = {}
    for line in handle:lines() do
       if line ~= "" then
-         -- Clean prefix and swap extension to .html
+         -- Clean prefix and strip extension
          local clean_filename = line:gsub("^src/briefs/", ""):gsub("%.md$", "")
          table.insert(files, clean_filename)
       end
@@ -27,21 +27,38 @@ function Para(para_elem)
       return {}
    end
 
-   -- Return a "Briefs" section and a list of all the briefs.  In Markdown, this
+   -- Create an "[ext]" link for a brief file, where `ext` is the file extension
+   -- (e.g. "html" or "pdf").  Returns the link element.
+   local function make_link(filename, ext)
+      local path = "/briefs/" .. filename .. "." .. ext
+      return pandoc.Link({ pandoc.Str(ext) }, path)
+   end
+
+   -- Returns a "Briefs" section and a list of all the briefs.  In Markdown, this
    -- looks like:
    --
    --     ### Briefs
-   --     - [newest-brief](link)
+   --     - newest-brief [[html](link)] [[pdf](link)]
    --     - ...
-   --     - [oldest-brief](link)
+   --     - oldest-brief [[html](link)] [[pdf](link)]
    --
+   -- where `<title>` is the filename of the brief (without the `.md` suffix),
+   -- `[html]` links to the HTML version, and `[pdf]` links to the PDF version.
    local list_items = {}
    for _, filename in ipairs(files) do
-      local link_path = "/briefs/" .. filename .. ".html"
-      local link_text = pandoc.Str(filename)
-      local link_element = pandoc.Link({link_text}, link_path)
-
-      table.insert(list_items, { pandoc.Plain({ link_element }) })
+      table.insert(list_items, {
+         pandoc.Plain({
+            pandoc.Str(filename),
+            pandoc.Space(),
+            pandoc.Str("["),
+            make_link(filename, "html"),
+            pandoc.Str("]"),
+            pandoc.Space(),
+            pandoc.Str("["),
+            make_link(filename, "pdf"),
+            pandoc.Str("]"),
+         })
+      })
    end
    local section_header = pandoc.Header(3, { pandoc.Str("Briefs") })
    local dynamic_list = pandoc.BulletList(list_items)

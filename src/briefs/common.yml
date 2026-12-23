@@ -1,0 +1,28 @@
+# LaTeX Options
+mainfont: "IBM Plex Serif"
+sansfont: "IBM Plex Sans"
+monofont: "Inconsolata"
+monofontoptions:
+  - "Width=ExtraCondensed"
+  - "Scale=1.08"
+geometry: "left=0.5in,right=0.5in,top=0.5in,bottom=1in"
+header-includes:
+  - \input{include/brief.tex}
+linkReferences: true
+# Crossref
+autoSectionLabels: true
+figPrefix:
+  - Figure
+  - Figures
+eqnPrefix:
+  - Equation
+  - Equations
+tblPrefix:
+  - Table
+  - Tables
+lstPrefix:
+  - Listing
+  - Listings
+secPrefix:
+  - Section
+  - Sections
