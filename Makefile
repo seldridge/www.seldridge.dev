@@ -14,7 +14,7 @@ deploy: all
 	git checkout --orphan deploy
 	git rm -rf .
 	mv build/* .
-	git add *.html *.css CNAME briefs/
+	git add --all
 	git commit -m "Automated deployment"
 	git push --force origin deploy
 
